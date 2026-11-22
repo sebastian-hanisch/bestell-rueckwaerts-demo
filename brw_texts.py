@@ -11,7 +11,7 @@ Weiter unten: das **Handbeispiel von Hand**, das **Ergebnis** für Ihre Einstell
 """
 
 HOW_IT_WORKS_MARKDOWN = """
-1. **Zustand:** die **Bestandsposition** x = Bestand + bestellte, noch nicht angekommene Ware − Rückstand (Menge, die Kunden noch zusteht). Eine einzige Zahl genügt als Zustand; die Probe mit dem vollen Zustand (Bestand und jede einzelne Bestellung unterwegs) steht in den Tests.
+1. **Zustand:** die **Bestandsposition** (englisch Inventory Position) x = Bestand + bestellte, noch nicht angekommene Ware − Rückstand (Menge, die Kunden noch zusteht). Eine einzige Zahl genügt als Zustand; die Probe mit dem vollen Zustand (Bestand und jede einzelne Bestellung unterwegs) steht in den Tests.
 2. **Rückwärts rechnen:** Für die letzte Periode kennt man die Kosten jedes Niveaus y, auf das man auffüllt. Für die vorletzte Periode kommt der beste Wert der letzten dazu, und so weiter bis zum Anfang. Das kleinste Minimum je Runde ist das Aufziehniveau S_n (n = Zahl der noch zu entscheidenden Perioden).
 3. **Das Ergebnis hat eine feste Form** (im Modell der Demo in allen gerechneten Zellen): In jeder Runde ist die beste Bestellung max(S_n − x, 0), also „bis S_n auffüllen“. Bei Einkaufspreis 0 ist S_n schon ab einer Rest-Periode dasselbe S, und S ist ein **Quantil**: das kleinste Niveau, bei dem die Verteilungsfunktion der Nachfrage über Lieferzeit + 1 Perioden mindestens p / (p + h) erreicht. p sind die Kosten je fehlendem Stück und Periode, h die Lagerkosten je Stück und Periode.
 4. **Warum das so ausgeht:** Bei Einkaufspreis 0 und ohne Restwert hat jede Periode dieselbe untere Schranke der Kosten, und das Auffüllen auf S erreicht sie jedes Mal (Herleitung im Expander „📐 Mathematische Formulierung“).
