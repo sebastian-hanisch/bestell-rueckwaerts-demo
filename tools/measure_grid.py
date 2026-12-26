@@ -33,7 +33,7 @@ def cells_c0(rest: int = 40) -> list[dict]:
                 m = EV.make_model(L=L, mean=mean, ph=ph)
                 bw = A.backward(rest, m)
                 q = P.poisson_quantile(P.critical_ratio(m.p, m.h), mean * (L + 1))
-                enum = int(m.x[int(np.argmax(m.G <= m.G.min() + 1e-12))])      # Aufzählung: kleinstes Minimum von G
+                enum = int(m.x[int(np.argmax(m.G <= m.G.min() + 1e-12))])      # Aufzählung: kleinste Minimalstelle von G
                 fixed = E.evaluate_fixed(rest, m, q)
                 i0 = m.index(0)
                 gs = np.sort(m.G)

@@ -277,7 +277,7 @@ with st.expander("📐 Mathematische Formulierung"):
 | $G(y)$ | erwartete Lager- und Rückstandskosten einer Periode bei Niveau $y$ |
 | $H_n(y)$ | Wert, wenn bei $n$ Rest-Perioden auf $y$ aufgefüllt wird (ohne den Anteil $-c\,x$) |
 | $V_n(x)$ | kleinste erwartete Kosten bei Position $x$ und $n$ Rest-Perioden |
-| $S_n$ | kleinstes Minimum von $H_n$: Base-Stock-Niveau bei $n$ Rest-Perioden |
+| $S_n$ | kleinste Minimalstelle von $H_n$: Base-Stock-Niveau bei $n$ Rest-Perioden |
 
 [Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/bestell-rueckwaerts-erklaert.html#fachleute)
         """

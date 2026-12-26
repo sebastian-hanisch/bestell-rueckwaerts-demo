@@ -17,7 +17,7 @@ _Y_LO, _Y_HI = -6, 8            # Niveaus, über die das Minimum gesucht wird (G
 class Round:
     n: int
     H: dict          # y -> H_n(y) für alle y im Suchbereich
-    S: int           # kleinstes Minimum von H_n
+    S: int           # kleinste Minimalstelle von H_n
     V: dict          # x -> V_n(x) für alle x im Gitter
     line: str        # die Rechenzeile für H_n(S) mit eingesetzten Zahlen
 

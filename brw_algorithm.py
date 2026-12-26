@@ -12,7 +12,7 @@ G(y) = E[ h (y - D)^+ + p (D - y)^+ ] mit D = Nachfrage der L + 1 Perioden t .. 
 Bellman-Gleichung bei n noch zu entscheidenden Perioden (V_0 = 0):
     H_n(y) = c y + G(y) + E[ V_{n-1}(y - D) ]        (Wert nach der Bestellung bis y, ohne den Anteil - c x)
     V_n(x) = min_{y >= x} H_n(y) - c x
-Das kleinste Minimum von H_n ist das Aufziehniveau S_n; die beste Bestellung ist max(S_n - x, 0).
+Die kleinste Minimalstelle von H_n ist das Aufziehniveau S_n; die beste Bestellung ist max(S_n - x, 0).
 
 Es gibt keine Bestellgrenze. Das Gitter der Positionen reicht unten bis 10 unter das Niveau, das die größte Nachfrage einer Periode erreichen
 kann, und oben bis 3 über das 1 - 1e-9-Quantil der Nachfrage über L + 1 Perioden; Positionen unter dem Gitter werden am Rand abgeschnitten,
@@ -58,7 +58,7 @@ class Model:
 @dataclass(frozen=True)
 class Step:
     V: np.ndarray        # V_n(x) für jede Position im Gitter
-    S: int               # Aufziehniveau S_n (kleinstes Minimum von H_n innerhalb der Toleranz)
+    S: int               # Aufziehniveau S_n (kleinste Minimalstelle von H_n innerhalb der Toleranz)
     action: np.ndarray   # Gitterindex des besten y je Position x
     gap: float           # Abstand zwischen bestem und zweitbestem H_n-Wert (Gleichstandsprüfung)
 
@@ -91,7 +91,7 @@ def bellman_step(V_prev: np.ndarray, model: Model, tol: float = 1e-9) -> Step:
     for i in range(nx):
         seg = H[i:]
         m = seg.min()
-        best[i] = i + int(np.argmax(seg <= m + tol))   # kleinstes Minimum innerhalb der Toleranz
+        best[i] = i + int(np.argmax(seg <= m + tol))   # kleinste Minimalstelle innerhalb der Toleranz
         V[i] = m - model.c * model.x[i]
     S = int(model.x[int(np.argmax(H <= H.min() + tol))])
     srt = np.sort(H)
